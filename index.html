@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Domeeni registreerimine</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="bg-body-tertiary">
+  <header class="bg-white border-bottom">
+    <div class="container checkout-width py-3">
+      <span class="d-inline-flex align-items-center gap-2 fw-bold">
+        <span class="brand-mark rounded-2 bg-primary text-white px-2 py-1" aria-hidden="true">.ee</span>
+        Domeeni registreerimine
+      </span>
+    </div>
+  </header>
+
+  <main class="container checkout-width py-4 py-md-5">
+    <nav aria-label="Tellimuse sammud" class="mb-4 mb-md-5">
+      <ol class="steps list-unstyled d-flex mb-0 mx-auto">
+        <li class="flex-fill text-center" aria-current="step">
+          <span class="step-number">1</span>
+          <span class="step-label">Vali domeen</span>
+        </li>
+        <li class="flex-fill text-center">
+          <span class="step-number">2</span>
+          <span class="step-label">Sisesta andmed</span>
+        </li>
+        <li class="flex-fill text-center">
+          <span class="step-number">3</span>
+          <span class="step-label">Kinnitus</span>
+        </li>
+      </ol>
+    </nav>
+
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-8" id="form-column">
+        <section id="domain-step" aria-labelledby="domain-heading" class="card shadow-sm">
+          <div class="card-body p-3 p-sm-4 p-md-5">
+            <h1 class="h2 fw-bold mb-2" id="domain-heading" tabindex="-1">Leia sobiv domeen</h1>
+            <p class="text-body-secondary mb-4">Otsi .ee domeeni, vali periood ja lisa sobivad domeenid tellimusse.</p>
+
+            <form id="domain-form">
+              <label for="domain-name" class="form-label fw-semibold">Domeeninimi</label>
+              <div class="input-group">
+                <input id="domain-name" class="form-control" type="text" placeholder="minudomeen"
+                       autocapitalize="none" spellcheck="false" autocomplete="off" required
+                       aria-describedby="domain-help">
+                <span class="input-group-text">.ee</span>
+              </div>
+              <div class="form-text" id="domain-help">Kasuta tähti, numbreid või sidekriipsu.</div>
+
+              <div class="row g-3 align-items-end mt-1">
+                <div class="col-sm">
+                  <label for="period" class="form-label fw-semibold">Registreerimisperiood</label>
+                  <select class="form-select" id="period">
+                    <option value="6">6 kuud</option>
+                    <option value="12" selected>1 aasta</option>
+                    <option value="24">2 aastat</option>
+                    <option value="36">3 aastat</option>
+                    <option value="48">4 aastat</option>
+                    <option value="60">5 aastat</option>
+                    <option value="72">6 aastat</option>
+                    <option value="84">7 aastat</option>
+                    <option value="96">8 aastat</option>
+                    <option value="108">9 aastat</option>
+                    <option value="120">10 aastat</option>
+                  </select>
+                </div>
+                <div class="col-sm-auto">
+                  <span class="fw-semibold" id="period-price"></span> <span class="small text-body-secondary">+ KM</span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary mt-4">Kontrolli saadavust</button>
+              <div class="form-text">Saadavuse kontroll kasutab näidisandmeid.</div>
+            </form>
+
+            <div class="mt-3" id="domain-result" role="status"></div>
+            <button type="button" class="btn btn-outline-primary mt-2" id="add-domain" hidden>Lisa tellimusse</button>
+
+            <div class="border-top mt-4 pt-4 d-grid d-sm-flex justify-content-sm-end">
+              <button type="button" class="btn btn-primary" id="continue" disabled>Edasi andmeid sisestama <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact-step" aria-labelledby="contact-heading" class="card shadow-sm" hidden>
+          <div class="card-body p-3 p-sm-4 p-md-5">
+            <h1 class="h2 fw-bold mb-2" id="contact-heading" tabindex="-1">Sisesta kontaktandmed</h1>
+            <p class="text-body-secondary mb-4">Vali, kelle nimele arve koostatakse.</p>
+
+            <form id="contact-form">
+              <fieldset class="mb-4">
+                <legend class="fs-6 fw-semibold">Arve saaja</legend>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="customer" id="individual" value="individual" checked>
+                  <label class="form-check-label" for="individual">Eraisik</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="customer" id="business" value="business">
+                  <label class="form-check-label" for="business">Ettevõte</label>
+                </div>
+              </fieldset>
+
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label for="name" class="form-label fw-semibold">Ees- ja perekonnanimi</label>
+                  <input id="name" class="form-control" autocomplete="name" pattern=".*\S.*" required>
+                </div>
+                <div class="col-sm-6">
+                  <label for="email" class="form-label fw-semibold">E-posti aadress</label>
+                  <input id="email" class="form-control" type="email" autocomplete="email" required>
+                </div>
+              </div>
+
+              <fieldset id="business-fields" class="mb-3" hidden disabled>
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <label for="company" class="form-label fw-semibold">Ettevõtte nimi</label>
+                    <input id="company" class="form-control" autocomplete="organization" pattern=".*\S.*" required>
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="registry-code" class="form-label fw-semibold">Registrikood</label>
+                    <input id="registry-code" class="form-control" inputmode="numeric" pattern="[0-9]{8}"
+                           maxlength="8" aria-describedby="registry-code-help" required>
+                    <div class="form-text" id="registry-code-help">8 numbrit</div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <details class="small mb-3">
+                <summary class="text-primary">Tellimistingimused</summary>
+                <p class="text-body-secondary mt-2 mb-0">See on näidistellimus. Domeene ei registreerita, makseid ei võeta ja e-kirju ei saadeta. Arve näidise saab alla laadida pärast kinnitamist.</p>
+              </details>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="terms" required>
+                <label class="form-check-label" for="terms">Nõustun tellimistingimustega</label>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 justify-content-between border-top mt-4 pt-4">
+                <button type="button" class="btn btn-outline-secondary" id="back"><span aria-hidden="true">←</span> Tagasi</button>
+                <button type="submit" class="btn btn-primary">Kinnita tellimus</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="confirmation-step" aria-labelledby="confirmation-heading" class="card shadow-sm text-center" hidden>
+          <div class="card-body p-4 p-md-5">
+            <span class="confirmation-mark d-inline-flex align-items-center justify-content-center rounded-circle text-success bg-success-subtle mb-3" aria-hidden="true">✓</span>
+            <h1 class="h2 fw-bold mb-3" id="confirmation-heading" tabindex="-1">Näidistellimus kinnitatud</h1>
+            <p class="mb-2" id="confirmation-message"></p>
+            <p class="text-body-secondary mb-4">Saad arve näidise alla laadida. E-kirja ei saadetud.</p>
+            <div class="d-grid d-sm-flex justify-content-center gap-2">
+              <a class="btn btn-primary" id="invoice" download="naidisarve.html">Laadi arve alla</a>
+              <button type="button" class="btn btn-outline-secondary" id="start-over">Vali uued domeenid</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="col-lg-4" id="summary-column" aria-labelledby="summary-heading">
+        <div class="card shadow-sm">
+          <div class="card-body p-3 p-sm-4">
+            <h2 class="h5 fw-bold mb-3" id="summary-heading">Tellimuse kokkuvõte</h2>
+            <p class="text-body-secondary small mb-0" id="empty-cart">Siin kuvatakse sinu valitud domeenid.</p>
+            <ul class="list-group list-group-flush" id="cart"></ul>
+            <dl class="small mb-0 pt-3 border-top" id="totals" hidden>
+              <div class="d-flex justify-content-between gap-2">
+                <dt class="fw-normal">Vahesumma</dt>
+                <dd id="subtotal"></dd>
+              </div>
+              <div class="d-flex justify-content-between gap-2">
+                <dt class="fw-normal">Käibemaks (24%)</dt>
+                <dd id="vat"></dd>
+              </div>
+              <div class="d-flex justify-content-between gap-2 fs-6 fw-bold">
+                <dt>Kokku</dt>
+                <dd id="total" class="mb-0"></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
